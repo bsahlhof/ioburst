@@ -50,7 +50,7 @@ jobs:
         run: |
           sha256sum artifacts/*.tar.gz > artifacts/SHA256SUMS
           python3 scripts/generate_sbom.py artifacts/ioburst-${{ github.ref_name }}.spdx.json
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: artifacts/*
       - name: Create draft release
