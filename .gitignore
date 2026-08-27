@@ -1,0 +1,10 @@
+/build/
+/.archive/
+/cmake-build-*/
+/CMakeCache.txt
+/CMakeFiles/
+/Testing/
+*.o
+*.exe
+*.tar.gz
+*.gcov.json.gz
