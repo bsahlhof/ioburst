@@ -31,7 +31,7 @@ jobs:
       - name: Package
         shell: bash
         run: tar -czf ioburst-${{ github.ref_name }}-${{ matrix.name }}.tar.gz -C staging .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ioburst-${{ matrix.name }}
           path: ioburst-*.tar.gz
