@@ -8,6 +8,7 @@
  * cache behavior.
  */
 #if defined(_WIN32)
+#define _CRT_SECURE_NO_WARNINGS
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <fcntl.h>
@@ -36,9 +37,11 @@ typedef ssize_t io_count_t;
 
 #if defined(_WIN32)
 #define close _close
-#define fstat _fstat
-#ifndef S_ISREG
-#define S_ISREG(mode) (((mode) & _S_IFMT) == _S_IFREG)
+#ifndef STDIN_FILENO
+#define STDIN_FILENO _fileno(stdin)
+#endif
+#ifndef STDOUT_FILENO
+#define STDOUT_FILENO _fileno(stdout)
 #endif
 #endif
 
@@ -162,8 +165,13 @@ static double monotonic_seconds(void) {
 }
 
 static bool is_regular_file(int fd) {
+#if defined(_WIN32)
+    struct _stat status;
+    return _fstat(fd, &status) == 0 && (status.st_mode & _S_IFMT) == _S_IFREG;
+#else
     struct stat status;
     return fstat(fd, &status) == 0 && S_ISREG(status.st_mode);
+#endif
 }
 
 static int create_output(const config *settings) {

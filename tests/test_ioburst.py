@@ -86,8 +86,8 @@ class IoburstTests(unittest.TestCase):
         self.assertEqual(result.returncode, 64)
 
     def test_should_report_a_write_failure_from_the_owned_target(self):
-        if sys.platform == "win32":
-            self.skipTest("/dev/full is a POSIX test device")
+        if not sys.platform.startswith("linux"):
+            self.skipTest("/dev/full is a Linux test device")
         result = self.run_tool("--output", "/dev/full", "--force", "--sync", "none", "--quiet", data=b"payload")
         self.assertEqual(result.returncode, 74)
         self.assertIn(b"writing output", result.stderr)
